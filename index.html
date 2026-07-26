@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Ultimate Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>LeetCode Ultimate Tracker</h1>
+        <p>Master Data Structures & Algorithms topic by topic</p>
+    </div>
+
+    <!-- Top Dashboard -->
+    <div class="dashboard-grid">
+        <div class="reminder-card">
+            <div>
+                <strong>Daily Alert:</strong> <span id="reminder-status" style="color: var(--text-muted);">Disabled</span>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">"Aaj ek question karna hai! 🚀"</p>
+            </div>
+            <button class="reminder-btn" onclick="toggleReminder()">Set Alert</button>
+        </div>
+
+        <div class="stats-card">
+            <div class="stat-item">
+                <div class="val" id="count-easy" style="color: var(--easy);">0</div>
+                <div class="lbl">Easy</div>
+            </div>
+            <div class="stat-item">
+                <div class="val" id="count-medium" style="color: var(--medium);">0</div>
+                <div class="lbl">Medium</div>
+            </div>
+            <div class="stat-item">
+                <div class="val" id="count-hard" style="color: var(--hard);">0</div>
+                <div class="lbl">Hard</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="input-form">
+        <input type="number" id="lc-num" placeholder="LC No. (#1)">
+        <input type="text" id="lc-name" placeholder="Question Name (Two Sum)">
+        
+        <!-- Dynamic Topic Selection -->
+        <select id="lc-topic" onchange="checkNewTopic(this)">
+            <option value="Arrays">Arrays</option>
+            <option value="Recursion">Recursion</option>
+            <option value="Strings">Strings</option>
+            <option value="LinkedList">LinkedList</option>
+            <option value="Trees">Trees</option>
+            <option value="DP">Dynamic Programming</option>
+            <option value="__NEW__">+ Add New Topic...</option>
+        </select>
+
+        <!-- Difficulty Selection -->
+        <select id="lc-diff">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <button class="add-btn" onclick="addQuestion()">+ Add</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+        <h3 style="font-size: 1.1rem;">Questions List</h3>
+        <div class="filter-group">
+            <select id="filter-topic" class="filter-select" onchange="renderQuestions()">
+                <option value="All">All Topics</option>
+            </select>
+            <select id="filter-diff" class="filter-select" onchange="renderQuestions()">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Questions Content -->
+    <div class="content-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Done</th>
+                    <th>LC No.</th>
+                    <th>Question Name</th>
+                    <th>Topic</th>
+                    <th>Difficulty</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="question-list">
+                <!-- Dynamically Rendered -->
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="app.js"></script>
+
+
+</body>
+</html>
